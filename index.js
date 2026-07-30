@@ -1,6 +1,12 @@
+require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const Database = require('better-sqlite3');
+
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
+if (!ANTHROPIC_API_KEY) {
+  console.warn('Warning: ANTHROPIC_API_KEY is not set in .env');
+}
 
 const app = express();
 const db = new Database('recipes.db');
