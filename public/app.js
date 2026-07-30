@@ -48,6 +48,91 @@ async function loadRecipes() {
   });
 }
 
+const extractTabButtons = document.querySelectorAll('.extract-tab-btn');
+const extractModes = document.querySelectorAll('.extract-mode');
+const extractImageInput = document.getElementById('extract-image-input');
+const extractTextInput = document.getElementById('extract-text-input');
+const extractBtn = document.getElementById('extract-btn');
+const extractStatus = document.getElementById('extract-status');
+
+let extractMode = 'image';
+
+extractTabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    extractTabButtons.forEach(b => b.classList.remove('active'));
+    extractModes.forEach(m => m.classList.remove('active'));
+    btn.classList.add('active');
+    extractMode = btn.dataset.mode;
+    document.getElementById(`extract-${extractMode}-mode`).classList.add('active');
+  });
+});
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function showExtractStatus(message, isError) {
+  extractStatus.textContent = message;
+  extractStatus.hidden = !message;
+  extractStatus.classList.toggle('error', !!isError);
+}
+
+extractBtn.addEventListener('click', async () => {
+  let payload;
+
+  if (extractMode === 'image') {
+    const file = extractImageInput.files[0];
+    if (!file) {
+      showExtractStatus('Choose an image first.', true);
+      return;
+    }
+    const base64 = await fileToBase64(file);
+    payload = { type: 'image', image: base64, media_type: file.type };
+  } else {
+    const text = extractTextInput.value.trim();
+    if (!text) {
+      showExtractStatus('Paste some recipe text first.', true);
+      return;
+    }
+    payload = { type: 'text', text };
+  }
+
+  extractBtn.disabled = true;
+  showExtractStatus('Extracting recipe…', false);
+
+  try {
+    const res = await fetch('/extract-recipe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Extraction failed');
+    }
+
+    const recipe = await res.json();
+    form.name.value = recipe.name || '';
+    form.ingredients.value = recipe.ingredients || '';
+    form.steps.value = recipe.steps || '';
+    form.cuisine.value = recipe.cuisine || '';
+    form.cook_time.value = recipe.cook_time || '';
+    form.notes.value = recipe.notes || '';
+
+    showExtractStatus('Recipe extracted — review and save below.', false);
+  } catch (err) {
+    showExtractStatus(err.message, true);
+  } finally {
+    extractBtn.disabled = false;
+  }
+});
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form).entries());

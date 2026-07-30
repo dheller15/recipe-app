@@ -22,6 +22,24 @@
   </section>
 
   <section id="add-view" class="view">
+    <div id="extract-box">
+      <h3>Fill from a screenshot or pasted text</h3>
+      <div class="extract-tabs">
+        <button type="button" class="extract-tab-btn active" data-mode="image">Upload screenshot</button>
+        <button type="button" class="extract-tab-btn" data-mode="text">Paste text</button>
+      </div>
+
+      <div id="extract-image-mode" class="extract-mode active">
+        <input type="file" id="extract-image-input" accept="image/*">
+      </div>
+      <div id="extract-text-mode" class="extract-mode">
+        <textarea id="extract-text-input" rows="6" placeholder="Paste raw recipe text here"></textarea>
+      </div>
+
+      <button type="button" id="extract-btn">Extract with AI</button>
+      <p id="extract-status" class="extract-status" hidden></p>
+    </div>
+
     <form id="recipe-form">
       <label for="name">Name</label>
       <input type="text" id="name" name="name" required>
