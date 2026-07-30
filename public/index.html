@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Recipe App</h1>
+  <nav>
+    <button class="tab-btn active" data-view="browse-view">Browse</button>
+    <button class="tab-btn" data-view="add-view">Add Recipe</button>
+  </nav>
+</header>
+
+<main>
+  <section id="browse-view" class="view active">
+    <div id="recipe-list" class="recipe-grid"></div>
+    <p id="empty-message" class="empty-message" hidden>No recipes yet. Add one to get started!</p>
+  </section>
+
+  <section id="add-view" class="view">
+    <form id="recipe-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="cuisine">Cuisine</label>
+      <select id="cuisine" name="cuisine" required>
+        <option value="" disabled selected>Select a cuisine</option>
+        <option>Italian</option>
+        <option>Mexican</option>
+        <option>Chinese</option>
+        <option>Indian</option>
+        <option>Japanese</option>
+        <option>Thai</option>
+        <option>French</option>
+        <option>Mediterranean</option>
+        <option>American</option>
+        <option>Other</option>
+      </select>
+
+      <label for="cook_time">Cook Time (minutes)</label>
+      <input type="number" id="cook_time" name="cook_time" min="0">
+
+      <label for="ingredients">Ingredients</label>
+      <textarea id="ingredients" name="ingredients" rows="4" placeholder="One per line" required></textarea>
+
+      <label for="steps">Steps</label>
+      <textarea id="steps" name="steps" rows="5" placeholder="One per line" required></textarea>
+
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Optional"></textarea>
+
+      <button type="submit">Save Recipe</button>
+    </form>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const Database = require('better-sqlite3');
 
@@ -17,6 +18,7 @@ db.exec(`
 `);
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/recipes', (req, res) => {
   const recipes = db.prepare('SELECT * FROM recipes').all();
