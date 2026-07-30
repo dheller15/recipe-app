@@ -54,10 +54,40 @@ nav {
   color: #fff;
 }
 
+.main-tab-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.main-tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.sub-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
 main {
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem;
+}
+
+.main-view {
+  display: none;
+}
+
+.main-view.active {
+  display: block;
 }
 
 .view {
@@ -250,4 +280,96 @@ main {
 
 #recipe-form button:hover {
   opacity: 0.9;
+}
+
+#chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 200px;
+  margin-bottom: 1rem;
+}
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 3px;
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 3px;
+}
+
+.chat-bubble.assistant.pending {
+  color: var(--muted);
+}
+
+.save-recipe-btn {
+  display: block;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.save-recipe-btn:hover {
+  background: var(--accent-light);
+}
+
+.save-recipe-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#chat-form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+  max-width: 640px;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+#chat-form button {
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+#chat-form button:hover {
+  opacity: 0.9;
+}
+
+#chat-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }

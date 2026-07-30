@@ -10,19 +10,25 @@
 <header>
   <h1>Recipe App</h1>
   <nav>
-    <button class="tab-btn active" data-view="browse-view">Browse</button>
-    <button class="tab-btn" data-view="add-view">Add Recipe</button>
+    <button class="main-tab-btn active" data-view="myrecipes-section">My Recipes</button>
+    <button class="main-tab-btn" data-view="chat-section">Chat</button>
   </nav>
 </header>
 
 <main>
-  <section id="browse-view" class="view active">
-    <div id="recipe-list" class="recipe-grid"></div>
-    <p id="empty-message" class="empty-message" hidden>No recipes yet. Add one to get started!</p>
-  </section>
+  <section id="myrecipes-section" class="main-view active">
+    <nav class="sub-nav">
+      <button class="tab-btn active" data-view="browse-view">Browse</button>
+      <button class="tab-btn" data-view="add-view">Add Recipe</button>
+    </nav>
 
-  <section id="add-view" class="view">
-    <div id="extract-box">
+    <section id="browse-view" class="view active">
+      <div id="recipe-list" class="recipe-grid"></div>
+      <p id="empty-message" class="empty-message" hidden>No recipes yet. Add one to get started!</p>
+    </section>
+
+    <section id="add-view" class="view">
+      <div id="extract-box">
       <h3>Fill from a screenshot or pasted text</h3>
       <div class="extract-tabs">
         <button type="button" class="extract-tab-btn active" data-mode="image">Upload screenshot</button>
@@ -72,6 +78,15 @@
       <textarea id="notes" name="notes" rows="3" placeholder="Optional"></textarea>
 
       <button type="submit">Save Recipe</button>
+    </form>
+    </section>
+  </section>
+
+  <section id="chat-section" class="main-view">
+    <div id="chat-log"></div>
+    <form id="chat-form">
+      <textarea id="chat-input" rows="2" placeholder="e.g. I just got home from work, looking for a light chicken dinner, Asian or Italian, low carb" required></textarea>
+      <button type="submit">Send</button>
     </form>
   </section>
 </main>

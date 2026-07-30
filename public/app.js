@@ -1,3 +1,15 @@
+const mainTabButtons = document.querySelectorAll('.main-tab-btn');
+const mainViews = document.querySelectorAll('.main-view');
+
+mainTabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    mainTabButtons.forEach(b => b.classList.remove('active'));
+    mainViews.forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.view).classList.add('active');
+  });
+});
+
 const tabButtons = document.querySelectorAll('.tab-btn');
 const views = document.querySelectorAll('.view');
 const recipeList = document.getElementById('recipe-list');
@@ -153,3 +165,86 @@ form.addEventListener('submit', async (e) => {
 });
 
 loadRecipes();
+
+const chatLog = document.getElementById('chat-log');
+const chatForm = document.getElementById('chat-form');
+const chatInput = document.getElementById('chat-input');
+const chatSendBtn = chatForm.querySelector('button');
+
+let chatMessages = [];
+
+function addChatBubble(role, text) {
+  const bubble = document.createElement('div');
+  bubble.className = `chat-bubble ${role}`;
+  bubble.textContent = text;
+  chatLog.appendChild(bubble);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return bubble;
+}
+
+function addSaveButton(bubble, recipe) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'save-recipe-btn';
+  btn.textContent = `Save "${recipe.name}" to My Recipes`;
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    try {
+      await fetch('/recipes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(recipe),
+      });
+      btn.textContent = 'Saved to My Recipes';
+    } catch (err) {
+      btn.textContent = 'Save failed — try again';
+      btn.disabled = false;
+    }
+  });
+
+  bubble.appendChild(btn);
+}
+
+chatForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = chatInput.value.trim();
+  if (!text) return;
+
+  chatMessages.push({ role: 'user', content: text });
+  addChatBubble('user', text);
+  chatInput.value = '';
+  chatInput.disabled = true;
+  chatSendBtn.disabled = true;
+
+  const pendingBubble = addChatBubble('assistant pending', 'Thinking…');
+
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: chatMessages }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Chat request failed');
+    }
+
+    const data = await res.json();
+    chatMessages = data.messages;
+
+    pendingBubble.classList.remove('pending');
+    pendingBubble.textContent = data.reply || '(no response)';
+
+    (data.recipes || []).forEach((recipe) => addSaveButton(pendingBubble, recipe));
+  } catch (err) {
+    pendingBubble.classList.remove('pending');
+    pendingBubble.textContent = `Something went wrong: ${err.message}`;
+  } finally {
+    chatInput.disabled = false;
+    chatSendBtn.disabled = false;
+    chatInput.focus();
+  }
+});
