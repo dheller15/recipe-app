@@ -17,10 +17,18 @@
 
 <main>
   <section id="myrecipes-section" class="main-view active">
-    <nav class="sub-nav">
-      <button class="tab-btn active" data-view="browse-view">Browse</button>
-      <button class="tab-btn" data-view="add-view">Add Recipe</button>
+    <nav class="category-tabs">
+      <button type="button" class="category-tab-btn active" data-category="all">All</button>
+      <button type="button" class="category-tab-btn" data-category="Dinner">Dinner</button>
+      <button type="button" class="category-tab-btn" data-category="Dessert">Dessert</button>
+      <button type="button" class="category-tab-btn" data-category="Vegetables">Vegetables</button>
+      <button type="button" class="category-tab-btn" data-category="Grains">Grains</button>
+      <button type="button" class="category-tab-btn" data-category="Entertaining">Entertaining</button>
     </nav>
+
+    <div class="myrecipes-toolbar">
+      <button type="button" class="tab-btn add-recipe-btn" data-view="add-view">Add Recipe</button>
+    </div>
 
     <section id="browse-view" class="view active">
       <div id="recipe-list" class="recipe-grid"></div>
@@ -63,6 +71,16 @@
         <option>Mediterranean</option>
         <option>American</option>
         <option>Other</option>
+      </select>
+
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="" disabled selected>Select a category</option>
+        <option>Dinner</option>
+        <option>Dessert</option>
+        <option>Vegetables</option>
+        <option>Grains</option>
+        <option>Entertaining</option>
       </select>
 
       <label for="cook_time">Cook Time (minutes)</label>

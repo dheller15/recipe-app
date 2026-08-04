@@ -32,9 +32,29 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
+const categoryTabButtons = document.querySelectorAll('.category-tab-btn');
+let allRecipes = [];
+let activeCategory = 'all';
+
+categoryTabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    categoryTabButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.category;
+    renderRecipes();
+  });
+});
+
 async function loadRecipes() {
   const res = await fetch('/recipes');
-  const recipes = await res.json();
+  allRecipes = await res.json();
+  renderRecipes();
+}
+
+function renderRecipes() {
+  const recipes = activeCategory === 'all'
+    ? allRecipes
+    : allRecipes.filter(recipe => recipe.category === activeCategory);
 
   recipeList.innerHTML = '';
   emptyMessage.hidden = recipes.length > 0;
@@ -159,7 +179,6 @@ form.addEventListener('submit', async (e) => {
   form.reset();
   tabButtons.forEach(b => b.classList.remove('active'));
   views.forEach(v => v.classList.remove('active'));
-  document.querySelector('[data-view="browse-view"]').classList.add('active');
   document.getElementById('browse-view').classList.add('active');
   loadRecipes();
 });

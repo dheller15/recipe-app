@@ -26,6 +26,11 @@ db.exec(`
   )
 `);
 
+const recipeColumns = db.prepare('PRAGMA table_info(recipes)').all().map((c) => c.name);
+if (!recipeColumns.includes('category')) {
+  db.exec('ALTER TABLE recipes ADD COLUMN category TEXT');
+}
+
 app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -161,11 +166,11 @@ app.post('/chat', async (req, res) => {
 });
 
 app.post('/recipes', (req, res) => {
-  const { name, ingredients, steps, cuisine, cook_time, notes } = req.body;
+  const { name, ingredients, steps, cuisine, cook_time, notes, category } = req.body;
   const result = db.prepare(`
-    INSERT INTO recipes (name, ingredients, steps, cuisine, cook_time, notes)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `).run(name, ingredients, steps, cuisine, cook_time, notes);
+    INSERT INTO recipes (name, ingredients, steps, cuisine, cook_time, notes, category)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `).run(name, ingredients, steps, cuisine, cook_time, notes, category);
   res.status(201).json({ id: result.lastInsertRowid });
 });
 

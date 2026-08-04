@@ -76,10 +76,66 @@ header > nav {
   font-weight: 600;
 }
 
-.sub-nav {
+.category-tabs {
   display: flex;
-  gap: 0.5rem;
+  gap: 1.5rem;
   margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.category-tab-btn {
+  padding: 0.5rem 0.1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.category-tab-btn:hover {
+  color: var(--text);
+}
+
+.category-tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.myrecipes-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.add-recipe-btn {
+  position: relative;
+  padding: 0.55rem 1.3rem;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+  font-weight: 600;
+}
+
+.add-recipe-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.add-recipe-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 main {
